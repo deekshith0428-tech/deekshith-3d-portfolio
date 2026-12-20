@@ -1,0 +1,9 @@
+{
+  // Long lines continue on the next line, so you never scroll sideways
+  "editor.wordWrap": "on",
+  // Folders you never need to open
+  "files.exclude": { "node_modules": true, "dist": true, "dist-one": true },
+  "files.eol": "\n",
+  // Tailwind uses its own CSS words. They are not mistakes
+  "css.lint.unknownAtRules": "ignore"
+}

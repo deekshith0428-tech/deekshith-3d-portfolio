@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>%TITLE%</title>
+    <meta name="description" content="%TEXT%" />
+    <!-- share -->
+    <meta name="theme-color" content="#efeeea" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e5331c'/%3E%3Cpath d='M9 6h7q8 0 8 10t-8 10H9zm5 4.500v11h1.800q2.800 0 2.800-5.500t-2.800-5.500z' fill='%23fff' fill-rule='evenodd'/%3E%3C/svg%3E" />
+    <style>
+      /* shown before anything else has loaded, even on very slow internet */
+      html { background: #efeeea }
+      #first { position: fixed; inset: 0; display: grid; place-items: center; z-index: 1 }
+      #first i { width: 14px; height: min(21vw, 46vh); background: #e5331c; animation: wait 0.9s steps(2) infinite }
+      @keyframes wait { 50% { opacity: 0.15 } }
+    </style>
+  </head>
+  <body>
+    <div id="first" role="status" aria-label="Loading"><i></i></div>
+    <div id="root"></div>
+    <noscript>This website needs JavaScript. Please turn it on, or write to me directly.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
