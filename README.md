@@ -60,6 +60,7 @@ Double-click **SAVE-CHANGES.bat**. It makes a new `OPEN-WEBSITE.html` on your co
 - `src/ui`: loading screen, menu, simple version, sound
 - `src/assets`: fonts, 3D models and project pictures (all in this folder, no outside links)
 - `public`: the share picture (what WhatsApp and LinkedIn show with your link)
+- `vercel.json`: makes a second visit load faster
 
 Project pictures are 1600 x 1000. Put a new one in `src/assets/screens` with the same name to replace it.
 

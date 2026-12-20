@@ -1,5 +1,6 @@
 // YOUR EDUCATION
 // The years and marks below are samples. Change them to yours.
+// "sample: true" shows a small Sample tag next to that mark. Make it false when the mark is your real one.
 
 export const education = {
   degree: 'Computer Science Engineering',
