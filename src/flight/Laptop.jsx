@@ -46,7 +46,7 @@ export default function Laptop() {
   useFrame(({ clock, camera }) => {
     const u = flight.u, d = u - at.about, near = ahead(at.about); root.current.visible = d > -0.86 && d < 0.6; if (!root.current.visible) { if (d < 0) time.current = 0; return } root.current.scale.setScalar(LAPTOP.scale * Math.max(0.001, gentle(-0.86, -0.64, d)))
     // when you fly back the show runs backwards, and when you fly on early it hurries. So the lid is always open before you dive into the screen
-    let t = time.current + (flight.v < 0 && d < -0.02 ? -1.6 : 1) * flight.dt; if (d > 0) t = Math.max(t, ALL * smooth(0, 0.2, d)); if (flight.calm) t = ALL; t = time.current = clamp(0, ALL, t)
+    let t = time.current + (flight.v < 0 && d < -0.02 ? -1.6 : 1) * flight.dt; if (d > 0) t = Math.max(t, ALL * smooth(0, 0.2, d)); t = time.current = clamp(0, ALL, t)
     const o = (flight.lid = gentle(TURN - EARLY, ALL, t)), up = 1 - gentle(LAND[0], LAND[1], t); turn.current.rotation.set(TILT * up, (soft(t / TURN) - 1) * Math.PI * 2, 0); turn.current.position.y = ((camera.aspect < 0.85 ? PHONE : HIGH) * up) / LAPTOP.scale
     lid.rotation.x = lerp(1.54, LAPTOP.lean, o); top.current.position.copy(lid.position); top.current.rotation.copy(lid.rotation); letters.color.copy(tint.red)
     const a = d < 0 || near > 4.3, b = d < 0 || near > 2.2; cover.forEach((o) => (o.visible = a)); body.forEach((o) => (o.visible = b))

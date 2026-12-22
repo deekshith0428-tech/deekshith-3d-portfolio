@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { profile, colours } from '../content/profile.js'
-import { beat, flight, set, setCalm, useSite } from '../store.js'
+import { beat, flight, set, useSite } from '../store.js'
 import { loadAll, PARTS } from '../flight/assets.js'
 
 export default function Loader({ onLoaded }) {
-  const box = useRef(), cv = useRef(), word = profile.first.toUpperCase(), got = useRef(0), shown = useRef(0), metrics = useRef(null), [slow, setSlow] = useState(false), [failed, setFailed] = useState(false), [pct, setPct] = useState(0), ready = useSite((s) => s.sceneReady), ask = useSite((s) => s.ask), [typed, setTyped] = useState(false)
+  const box = useRef(), cv = useRef(), word = profile.first.toUpperCase(), got = useRef(0), shown = useRef(0), metrics = useRef(null), [slow, setSlow] = useState(false), [failed, setFailed] = useState(false), [pct, setPct] = useState(0), ready = useSite((s) => s.sceneReady), [typed, setTyped] = useState(false)
   useEffect(() => {
     document.getElementById('first')?.remove(); const t = setTimeout(() => setSlow(true), 9000); let last = 0, blink = 0, live = true
     document.fonts.load('900 40px Display', word).then(async () => { const m = await import('../flight/wordSize.js'); metrics.current = m.wordSize }).catch(() => {})
@@ -22,14 +22,12 @@ export default function Loader({ onLoaded }) {
     beat.add(draw); return () => { live = false; clearTimeout(t); beat.remove(draw) }
   }, [])
   useEffect(() => { // everything has arrived and the word is complete: dive
-    if (!typed || !ready || ask) return; scrollTo(0, 0); set({ phase: 'diving' })
-    if (flight.calm) { flight.intro = 1; set({ phase: 'ready' }); return }
+    if (!typed || !ready) return; scrollTo(0, 0); set({ phase: 'diving' })
     const tl = gsap.timeline(); tl.to(box.current, { opacity: 0, duration: 0.3, ease: 'none' }).to(flight, { intro: 1, duration: 2.9, ease: 'power2.inOut' }, 0.12).add(() => set({ phase: 'ready' }), 2.55) // the dive itself goes on a little longer, so it is not stopped here
-  }, [typed, ready, ask])
+  }, [typed, ready])
   return (
     <div ref={box} className="fixed inset-0 z-40 bg-paper" role="status" aria-label={`Loading, ${pct} percent`}>
       <canvas ref={cv} className="size-full" />
-      {ask && typed && ready && <div className="absolute inset-x-0 bottom-[8vh] grid justify-items-center gap-4 px-6 text-center"><p className="text-[19px]">This website is a moving 3D flight. Animations are switched off on this computer.</p><div className="flex flex-wrap justify-center gap-3"><button autoFocus className="btn" onClick={() => setCalm(false)}>Start the full flight</button><button className="btn line" onClick={() => setCalm(true)}>Less motion</button></div></div>}
       {(slow || failed) && !typed && <div className="absolute inset-x-0 bottom-[9vh] grid justify-items-center gap-4 px-6 text-center"><p className="text-[19px]">{failed ? 'The 3D part could not load.' : 'Your internet is a bit slow. The 3D part is still coming.'}</p><button className="btn" onClick={() => set({ quick: true })}>Open the simple version</button></div>}
     </div>
   )

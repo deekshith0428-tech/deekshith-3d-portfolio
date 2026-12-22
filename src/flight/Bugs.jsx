@@ -14,7 +14,7 @@ const shell = new THREE.SphereGeometry(1, 24, 16), leg = new THREE.CapsuleGeomet
 
 // A bug walks slowly round its free place. It stops now and then, and it always looks where it goes
 function stroll(w, position, time, dt) {
-  const { x, y, rx, ry, size, put } = w.free, go = flight.calm ? 0 : smooth(-0.9, -0.6, Math.sin(time * 0.55)), c = Math.cos(w.a), s = Math.sin(w.a), q = (rx * s) ** 2 + (ry * c) ** 2
+  const { x, y, rx, ry, size, put } = w.free, go = smooth(-0.9, -0.6, Math.sin(time * 0.55)), c = Math.cos(w.a), s = Math.sin(w.a), q = (rx * s) ** 2 + (ry * c) ** 2
   w.a += Math.min((size * 0.5) / Math.sqrt(q), (2.2 * q) / (rx * ry)) * go * dt; w.step += go * dt * 11 // half its length in a second, and slower in a narrow bend
   put(position, x + rx * c, y + ry * s); return Math.atan2(-ry * c, -rx * s) - Math.PI / 2 + Math.sin(w.step * 0.5) * 0.06
 }

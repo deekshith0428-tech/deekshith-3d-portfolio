@@ -27,11 +27,11 @@ export function go(i, { keepAuto, lock = false } = {}) {
   if (!lenis) return
   if (!keepAuto && get().auto) set({ auto: false })
   clearTimeout(timer); timer = wish = 0; left = clock(); locked = lock
-  const far = Math.abs(i - flight.u), jump = far > 1.3 && !flight.calm
+  const far = Math.abs(i - flight.u), jump = far > 1.3
   flight.aim = jump ? i : -1; flight.from = jump ? Math.round(flight.u) : -1
   heading = Math.sign(i - flight.u) || 1; target = i; close = Infinity
   // to the next topic the camera flies by itself with SPEED, and the scrollbar only moves along. In a far jump the camera follows the scrollbar
-  lenis.scrollTo(yOf(i), flight.calm ? { immediate: true, force: true } : { duration: jump ? clamp(2.2, 4.4, 1.8 + far * 0.24) : Math.max(0.2, far / SPEED), easing: jump ? soft : (t) => t, force: true })
+  lenis.scrollTo(yOf(i), { duration: jump ? clamp(2.2, 4.4, 1.8 + far * 0.24) : Math.max(0.2, far / SPEED), easing: jump ? soft : (t) => t, force: true })
   if (!jump) flight.goal = i
   return new Promise((done) => (arrived = done))
 }
@@ -44,7 +44,7 @@ export function step(way, began = clock()) {
     else if (flight.aim < 0 && began > left) go(way > 0 ? Math.ceil(flight.u - 0.02) : Math.floor(flight.u + 0.02)) // you scrolled the other way: turn around
     return
   }
-  if (began < close && now - landed < (flight.calm ? 3000 : 1400)) return // still the scroll that brought you here
+  if (began < close && now - landed < 1400) return // still the scroll that brought you here
   const leave = () => { timer = 0; if (lenis?.isStopped !== false) return; const to = way > 0 ? Math.min(LAST, Math.floor(flight.u + 0.02) + 1) : Math.max(0, Math.ceil(flight.u - 0.02) - 1); if (Math.abs(to - flight.u) > 0.01) go(to) }
   const wait = landed + STAY * 1000 - now; if (wait > 0) timer = setTimeout(leave, wait); else leave()
 }
@@ -68,7 +68,7 @@ export function startScroll(track) {
     if (e.cancelable) e.preventDefault(); wheel(deltaY, e.timeStamp); return false
   }
 
-  // Lenis moves the page. respectReducedMotion is off, because this website asks that question itself (see store.js)
+  // Lenis moves the page. respectReducedMotion is off, so the full flight also plays on computers where animations are switched off
   lenis = new Lenis({ virtualScroll, respectReducedMotion: false, prevent: (n) => !!n.closest?.('[data-own-scroll]') })
   lenis.on('scroll', ScrollTrigger.update)
   const st = ScrollTrigger.create({ trigger: track, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { if (!heading || flight.aim >= 0) flight.goal = s.progress * LAST } })
@@ -101,7 +101,7 @@ export function startScroll(track) {
     else if (lenis.isScrolling === 'smooth' && (!heading || flight.aim >= 0)) flight.goal = (lenis.animatedScroll / lenis.limit) * LAST // the exact place, not rounded to whole pixels
 
     // the camera follows like a soft spring: its speed never jumps, so every start and every stop is gentle
-    if (flight.calm || flight.intro === 0) { flight.u = flight.goal; vel = pull = 0 } else {
+    if (flight.intro === 0) { flight.u = flight.goal; vel = pull = 0 } else {
       const free = flight.aim >= 0 || flight.boost, gap = flight.goal - flight.u, top = free ? 99 : SPEED + (heading ? 0 : 1.2 * Math.max(0, Math.abs(gap) - 1)), want = clamp(-top, top, gap / FOLLOW) // it only hurries when you pull the scrollbar far away
       const ease = Math.max(top, Math.abs(vel)) * 3.6 * t; pull = free ? want : pull + clamp(-ease, ease, want - pull) // it takes a quarter of a second to get fast, half a second to turn around
       const k = 2 / FOLLOW, x = k * t, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), off = -pull * FOLLOW, to = flight.u - off, m = (vel + k * off) * t; vel = (vel - k * m) * e; flight.u = to + (off + m) * e

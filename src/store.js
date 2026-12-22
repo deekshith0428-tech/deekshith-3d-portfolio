@@ -18,26 +18,17 @@ export const useSite = create(() => ({
   group: 'ai', // skill group
   skill: 0, // selected skill
   fixed: [], // bugs already fixed
-  calm: false, // true = less motion
-  ask: false, // show the question "full flight or calm"
   note: '', // short message at the bottom
 }))
 export const set = useSite.setState
 export const get = useSite.getState
 
 // Numbers that change on every frame. Kept outside React so scrolling stays smooth.
-export const flight = { goal: 0, u: 0, v: 0, intro: 0, open: 0, openAt: -1, spot: null, night: 0, mx: 0, my: 0, tx: 0, ty: 0, boost: false, calm: false, dt: 1 / 60, pos: [0, 0, 9], speed: 0, cruise: 0, lid: 0, path: null, aim: -1, from: -1 }
+export const flight = { goal: 0, u: 0, v: 0, intro: 0, open: 0, openAt: -1, spot: null, night: 0, mx: 0, my: 0, tx: 0, ty: 0, boost: false, dt: 1 / 60, pos: [0, 0, 9], speed: 0, cruise: 0, lid: 0, path: null, aim: -1, from: -1 }
 
 // The heartbeat. Everything in this list runs once for every picture, right after the scroll has moved (see flight/scroll.js)
 const list = new Set()
 export const beat = { add: (f) => list.add(f), remove: (f) => list.delete(f), run: (time) => list.forEach((f) => f(time)) } // time in seconds
-
-// People can switch off animations in their computer. We ask them once and remember the answer.
-const KEY = 'flight-motion'
-const saved = () => { try { return localStorage.getItem(KEY) } catch { return null } }
-export const wantsCalm = matchMedia('(prefers-reduced-motion: reduce)').matches
-export function setCalm(calm, keep = true) { flight.calm = calm; document.documentElement.toggleAttribute('data-calm', calm); if (keep) try { localStorage.setItem(KEY, calm ? 'calm' : 'full') } catch {} ; set({ calm, ask: false }) }
-export function startMotion() { const s = saved(); if (s) setCalm(s === 'calm', false); else if (wantsCalm) set({ ask: true }) }
 
 export const clamp = (a, b, x) => Math.min(b, Math.max(a, x))
 export const lerp = (a, b, t) => a + (b - a) * t

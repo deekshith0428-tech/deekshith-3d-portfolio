@@ -22,10 +22,10 @@ export default function Sentence({ stop }) {
       if (now !== was) { was = now; root.current.style.visibility = now ? 'visible' : 'hidden'; if (now < 2) { root.current.inert = true; foot.current.style.opacity = 0.001; words.current.forEach((e) => { e.style.opacity = 0.001; e.style.transform = '' }) } } if (now < 2) return
       root.current.inert = Math.abs(d) > 0.17
       const up = 1 - Math.pow(1 - smooth(-0.34, -0.03, d), 2.4)
-      digits.current.forEach((e, i) => { if (!e) return; const t = n(Math.round(WORDS[i].value * (flight.calm ? 1 : up))); if (e.textContent !== t) e.textContent = t })
+      digits.current.forEach((e, i) => { if (!e) return; const t = n(Math.round(WORDS[i].value * up)); if (e.textContent !== t) e.textContent = t })
       const come = gentle(-0.42, -0.06, d), leave = gentle(0.04, 0.38, d), apart = leave * leave, pass = flight.aim === stop || flight.from === stop ? 0 : smooth(0.2, 0.7, flight.cruise), show = smooth(0, 0.55, come) * (1 - smooth(0.55, 0.95, leave)) * (1 - pass), z = -2300 * (1 - come) + 560 * apart
-      words.current.forEach((e, i) => { const [x, y] = spots.current[i] || [0, 0]; e.style.opacity = show; e.style.transform = flight.calm ? '' : `translate3d(${x * apart * 0.9}px, ${y * apart * 3.2}px, ${z}px)` })
-      const a = gentle(-0.22, -0.03, d), b = gentle(0.03, 0.15, d); foot.current.style.opacity = a * (1 - b) * (1 - pass); foot.current.style.transform = flight.calm ? '' : `translateY(${(1 - a) * 34 + b * 70}px)`
+      words.current.forEach((e, i) => { const [x, y] = spots.current[i] || [0, 0]; e.style.opacity = show; e.style.transform = `translate3d(${x * apart * 0.9}px, ${y * apart * 3.2}px, ${z}px)` })
+      const a = gentle(-0.22, -0.03, d), b = gentle(0.03, 0.15, d); foot.current.style.opacity = a * (1 - b) * (1 - pass); foot.current.style.transform = `translateY(${(1 - a) * 34 + b * 70}px)`
     }
     beat.add(f); f(); return () => { beat.remove(f); watch.disconnect() }
   }, [stop])

@@ -63,7 +63,7 @@ function Pilot() {
     const mx = flight.mx * sway, my = flight.my * sway, c = Math.cos(yaw), s = Math.sin(yaw)
     camera.position.set(x + c * mx * 0.75, y + my * 0.42, z - s * mx * 0.75); camera.rotation.set(pitch - my * 0.03, yaw + mx * 0.045, roll)
     // the view opens a little when you fly fast. It follows slowly, so it never pumps
-    wide.current += ((flight.calm ? 0 : clamp(0, 4, flight.speed * 0.12)) - wide.current) * (1 - Math.exp(-flight.dt * 2.2)); const f = fov + wide.current; if (Math.abs(f - camera.fov) > 0.002) { camera.fov = f; camera.updateProjectionMatrix() }
+    wide.current += (clamp(0, 4, flight.speed * 0.12) - wide.current) * (1 - Math.exp(-flight.dt * 2.2)); const f = fov + wide.current; if (Math.abs(f - camera.fov) > 0.002) { camera.fov = f; camera.updateProjectionMatrix() }
     if (++frames.current === 30) set({ sceneReady: true })
     // If a computer is too slow, draw fewer pixels. This changes only while the camera stands still, so nobody sees it.
     // If fewer pixels do not help, go back to the sharp picture
