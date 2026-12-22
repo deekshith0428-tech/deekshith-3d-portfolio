@@ -37,7 +37,7 @@ if errorlevel 1 goto nosend
 
 echo.
 echo Done. In about one minute everybody sees it here:
-echo   https://deekshith-3d-portfolio.vercel.app
+echo   https://deekshith-portfolio-site.vercel.app
 echo.
 pause
 exit /b 0

@@ -1,8 +1,8 @@
 # Deekshith, 3D fly-through portfolio
 
-**Open the website: https://deekshith-3d-portfolio.vercel.app**
+**Open the website: https://deekshith-portfolio-site.vercel.app**
 
-[![Y. Deekshith Kumar Reddy, Computer Science Engineering student who builds AI tools and the websites around them](public/share.jpg)](https://deekshith-3d-portfolio.vercel.app)
+[![Y. Deekshith Kumar Reddy, Computer Science Engineering student who builds AI tools and the websites around them](public/share.jpg)](https://deekshith-portfolio-site.vercel.app)
 
 A white and red 3D website. One scroll flies you to the next topic: about me, skills, five AI projects with small working demos, education, LeetCode and my resume with a PDF download.
 
@@ -60,7 +60,7 @@ Double-click **SAVE-CHANGES.bat**. It makes a new `OPEN-WEBSITE.html` on your co
 - `src/ui`: loading screen, menu, simple version, sound
 - `src/assets`: fonts, 3D models and project pictures (all in this folder, no outside links)
 - `public`: the share picture (what WhatsApp and LinkedIn show with your link)
-- `vercel.json`: makes a second visit load faster
+- `vercel.json`: makes a second visit load faster, and sends the old address deekshith-3d-portfolio.vercel.app to the new one
 
 Project pictures are 1600 x 1000. Put a new one in `src/assets/screens` with the same name to replace it.
 

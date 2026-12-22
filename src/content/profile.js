@@ -6,7 +6,7 @@
 export const SAMPLE = true
 
 export const profile = {
-  site: 'https://deekshith-3d-portfolio.vercel.app', // the address of your website (used for the picture when you share the link)
+  site: 'https://deekshith-portfolio-site.vercel.app', // the address of your website (used for the picture when you share the link)
   first: 'Deekshith', // used on the loading screen and in the menu
   name: 'Y. Deekshith Kumar Reddy',
   nameLines: ['Y. Deekshith', 'Kumar Reddy'],
